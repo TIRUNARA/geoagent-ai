@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoAgent AI — Autonomous Satellite & GIS Intelligence Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo-icon">🛰️</div>
+            <div class="brand-text">
+                <h1>GeoAgent AI</h1>
+                <span class="badge">Google Hackathon Entry</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <span class="status-indicator online">● Google Cloud Run Active</span>
+            <button id="export-pdf-btn" class="btn btn-secondary">📄 Export PDF Brief</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        
+        <!-- Left Control Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h2>🧠 Agentic Command Portal</h2>
+                <p class="subtitle">Powered by Gemini 3.5 & Google Agent Framework</p>
+
+                <div class="form-group">
+                    <label for="prompt-input">Natural Language Spatial Goal</label>
+                    <textarea id="prompt-input" placeholder="e.g., Assess crop health and water availability in this farmland bounding box..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lat-input">Latitude</label>
+                        <input type="number" id="lat-input" value="12.9716" step="0.0001">
+                    </div>
+                    <div class="form-group">
+                        <label for="lon-input">Longitude</label>
+                        <input type="number" id="lon-input" value="77.5946" step="0.0001">
+                    </div>
+                </div>
+
+                <button id="run-agent-btn" class="btn btn-primary">⚡ Execute Autonomous Agent</button>
+            </div>
+
+            <!-- Agent Thought Monologue Drawer -->
+            <div class="sidebar-section drawer-section">
+                <div class="drawer-header">
+                    <h3>📜 Agent Terminal Monologue</h3>
+                    <span class="pulse-dot"></span>
+                </div>
+                <div id="agent-terminal" class="terminal-box">
+                    <div class="log-line info">[SYSTEM] GeoAgent AI Core Initialized. Ready for prompt...</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Map Workbench -->
+        <section class="workbench">
+            
+            <!-- Map Controls / Layer Toggles -->
+            <div class="map-toolbar">
+                <div class="layer-toggles">
+                    <button class="layer-btn active" data-layer="rgb">🌐 Standard RGB</button>
+                    <button class="layer-btn" data-layer="ndvi">🌱 NDVI (Vegetation)</button>
+                    <button class="layer-btn" data-layer="ndwi">💧 NDWI (Moisture)</button>
+                </div>
+                <div class="srm-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="srm-toggle-checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span>PyTorch 4x Super-Resolution (2.5m)</span>
+                </div>
+            </div>
+
+            <!-- Leaflet Map Container -->
+            <div id="map"></div>
+
+            <!-- Split Screen Comparison Overlay Slider -->
+            <div id="comparison-container" class="comparison-container hidden">
+                <div id="before-image" class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=40" alt="10m Raw Satellite">
+                    <span class="label">Sentinel-2 Raw (10m Resolution)</span>
+                </div>
+                <div id="after-image" class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=95" alt="2.5m PyTorch SRM">
+                    <span class="label">PyTorch SRMNet Enhanced (2.5m Resolution)</span>
+                </div>
+                <input type="range" min="0" max="100" value="50" id="comparison-slider" class="slider-input">
+            </div>
+
+            <!-- Metrics Summary Card Overlay -->
+            <div id="metrics-card" class="metrics-card hidden">
+                <h4>📊 Spatial Intelligence Metrics</h4>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="m-label">Mean NDVI</span>
+                        <span id="m-ndvi" class="m-value">+0.5842</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="m-label">Mean NDWI</span>
+                        <span id="m-ndwi" class="m-value">+0.1420</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="m-label">Resolution</span>
+                        <span class="m-value highlight">2.5m (4x)</span>
+                    </div>
+                </div>
+                <div id="summary-text" class="summary-text">
+                    Initializing spatial scan...
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

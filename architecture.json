@@ -1,0 +1,87 @@
+{
+  "name": "GeoAgent AI - Autonomous Satellite & GIS Intelligence Suite",
+  "version": "1.0.0",
+  "target_event": "Google All Things Agentic Hackathon (Devpost)",
+  "track": "The Taskmaster / The Collaborative Partner",
+  "tech_stack": {
+    "ai_core": "Google Gemini 3.5 API via GenAI SDK / ADK",
+    "backend": "FastAPI (Python 3.12), PyTorch, NumPy, Pillow, Rasterio, ReportLab",
+    "frontend": "Vanilla HTML5/CSS3, Leaflet.js (Defense GIS Dark Theme), Split-Screen Slider",
+    "deployment": "Google Cloud Run (Dockerized Container)"
+  },
+  "nodes": [
+    {
+      "id": "ui_workbench",
+      "name": "Leaflet Defense UI & Split Slider",
+      "type": "frontend",
+      "description": "Interactive GIS UI with split-screen comparison slider, ROI selector, and Agent Terminal Drawer."
+    },
+    {
+      "id": "fastapi_server",
+      "name": "FastAPI Orchestration Backend",
+      "type": "api_server",
+      "description": "Serverless API deployed on Cloud Run handling WebSockets, tool calls, and spatial raster serving."
+    },
+    {
+      "id": "gemini_agent",
+      "name": "Gemini 3.5 Agentic Core",
+      "type": "ai_agent",
+      "description": "Multimodal spatial reasoning agent that interprets intent, parses ROI, plans tool invocation, and reflects."
+    },
+    {
+      "id": "pytorch_srm",
+      "name": "PyTorch SatelliteSRMNet (10m -> 2.5m)",
+      "type": "ml_model",
+      "description": "Deep residual sub-pixel convolution model enhancing Sentinel-2 imagery 4x in spatial resolution."
+    },
+    {
+      "id": "gis_sandbox",
+      "name": "Sandboxed Spectral GIS Engine",
+      "type": "execution_engine",
+      "description": "Executes NDVI (Vegetation), NDWI (Water), and Land Cover classification algorithms over spatial rasters."
+    },
+    {
+      "id": "report_generator",
+      "name": "Executive PDF/Markdown Generator",
+      "type": "exporter",
+      "description": "Synthesizes spatial metrics and agent reasoning into downloadable intelligence reports."
+    }
+  ],
+  "edges": [
+    {
+      "source": "ui_workbench",
+      "target": "fastapi_server",
+      "label": "REST / WebSockets (Natural Language Prompt & ROI Bounding Box)"
+    },
+    {
+      "source": "fastapi_server",
+      "target": "gemini_agent",
+      "label": "GenAI SDK Tool-Calling Loop"
+    },
+    {
+      "source": "gemini_agent",
+      "target": "pytorch_srm",
+      "label": "Tool Invocation: super_resolution_tool(roi_tensor)"
+    },
+    {
+      "source": "gemini_agent",
+      "target": "gis_sandbox",
+      "label": "Tool Invocation: analyze_spectral_indices(ndvi, ndwi)"
+    },
+    {
+      "source": "pytorch_srm",
+      "target": "gis_sandbox",
+      "label": "Pass 2.5m Enhanced Raster Tensor"
+    },
+    {
+      "source": "gis_sandbox",
+      "target": "report_generator",
+      "label": "Send Computed Spatial Heatmaps & Metrics"
+    },
+    {
+      "source": "report_generator",
+      "target": "ui_workbench",
+      "label": "Return Rendered Map Layers & Downloadable PDF Brief"
+    }
+  ]
+}
