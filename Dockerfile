@@ -6,14 +6,16 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Install system dependencies for OpenCV/Rasterio/ReportLab
+# Install minimal system dependencies for OpenCV & graphics
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libgl1-mesa-glx \
     libglib2.0-0 \
-    libgdal-dev \
     curl \
     && rm -rf /var/lib/apt/lists/*
+
+# Install lightweight PyTorch CPU binaries
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -23,4 +25,5 @@ COPY . .
 EXPOSE 8080
 
 CMD ["sh", "-c", "uvicorn src.api.server:app --host 0.0.0.0 --port ${PORT:-8080}"]
+
 
