@@ -7,7 +7,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- Custom Style -->
@@ -18,15 +18,35 @@
     <!-- Header Navigation -->
     <header class="app-header">
         <div class="brand">
-            <div class="logo-icon">🛰️</div>
+            <div class="logo-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path>
+                </svg>
+            </div>
             <div class="brand-text">
-                <h1>GeoAgent AI</h1>
-                <span class="badge">Google Hackathon Entry</span>
+                <div class="title-row">
+                    <h1>GeoAgent AI</h1>
+                    <span class="badge">Google Hackathon Submission</span>
+                </div>
+                <p class="brand-subtitle">Autonomous Satellite & GIS Intelligence Engine</p>
             </div>
         </div>
         <div class="header-actions">
-            <span class="status-indicator online">● Google Cloud Run Active</span>
-            <button id="export-pdf-btn" class="btn btn-secondary">📄 Export PDF Brief</button>
+            <div class="status-pill">
+                <span class="pulse-dot green"></span>
+                <span>Gemini 3.5 &amp; PyTorch SRM Core</span>
+            </div>
+            <button id="export-pdf-btn" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                Export PDF Brief
+            </button>
         </div>
     </header>
 
@@ -36,15 +56,44 @@
         <!-- Left Control Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-section">
-                <h2>🧠 Agentic Command Portal</h2>
-                <p class="subtitle">Powered by Gemini 3.5 & Google Agent Framework</p>
+                <div class="section-title-row">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                    <h2>Agentic Command Portal</h2>
+                </div>
+                <p class="subtitle">Gemini 3.5 Natural Language Spatial Reasoner</p>
 
                 <div class="form-group">
-                    <label for="prompt-input">Natural Language Spatial Goal</label>
-                    <textarea id="prompt-input" placeholder="e.g., Assess crop health and water availability in this farmland bounding box..."></textarea>
+                    <div class="label-row">
+                        <label for="prompt-input">Natural Language Spatial Goal</label>
+                        <button id="mic-btn" class="mic-btn" title="Speak your spatial prompt">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="22"></line>
+                            </svg>
+                            Voice Input
+                        </button>
+                    </div>
+                    <textarea id="prompt-input" placeholder="e.g., Assess crop health in Maui Hawaii or Central Park NY..."></textarea>
                 </div>
 
-                <div class="form-row">
+                <!-- Quick Presets -->
+                <div class="preset-label">Quick Intelligence Presets</div>
+                <div class="preset-chips">
+                    <button class="chip" data-preset="Show top 5 mountain locations in Europe">🏔️ Top 5 Mountains</button>
+                    <button class="chip" data-preset="What is this place and what geographic features surround these coordinates?">❓ What is this place?</button>
+                    <button class="chip" data-preset="Assess crop health and vegetation canopy cover in this ROI">🌾 Crop Canopy</button>
+                    <button class="chip" data-preset="Run PyTorch 4x sub-pixel super resolution enhancement">⚡ 4x Super-Res</button>
+                </div>
+
+                <div class="form-group margin-top-sm">
+                    <label for="location-search">🔍 Jump to Location (Optional)</label>
+                    <input type="text" id="location-search" placeholder="e.g. Maui Hawaii, Central Park, Tokyo...">
+                </div>
+
+                <div class="form-row margin-top-xs">
                     <div class="form-group">
                         <label for="lat-input">Latitude</label>
                         <input type="number" id="lat-input" value="12.9716" step="0.0001">
@@ -55,17 +104,28 @@
                     </div>
                 </div>
 
-                <button id="run-agent-btn" class="btn btn-primary">⚡ Execute Autonomous Agent</button>
+                <button id="run-agent-btn" class="btn btn-primary btn-block">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    Execute Autonomous Agent
+                </button>
             </div>
 
             <!-- Agent Thought Monologue Drawer -->
             <div class="sidebar-section drawer-section">
                 <div class="drawer-header">
-                    <h3>📜 Agent Terminal Monologue</h3>
-                    <span class="pulse-dot"></span>
+                    <div class="drawer-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2">
+                            <polyline points="4 17 10 11 14 15 20 9"></polyline>
+                            <polyline points="14 9 20 9 20 15"></polyline>
+                        </svg>
+                        <h3>Agent Terminal Monologue</h3>
+                    </div>
+                    <span class="status-badge" id="agent-state-badge">READY</span>
                 </div>
                 <div id="agent-terminal" class="terminal-box">
-                    <div class="log-line info">[SYSTEM] GeoAgent AI Core Initialized. Ready for prompt...</div>
+                    <div class="log-line system">[SYSTEM] GeoAgent AI Orchestrator initialized. Select ROI pin or type prompt to begin.</div>
                 </div>
             </div>
         </aside>
@@ -76,16 +136,38 @@
             <!-- Map Controls / Layer Toggles -->
             <div class="map-toolbar">
                 <div class="layer-toggles">
-                    <button class="layer-btn active" data-layer="rgb">🌐 Standard RGB</button>
-                    <button class="layer-btn" data-layer="ndvi">🌱 NDVI (Vegetation)</button>
-                    <button class="layer-btn" data-layer="ndwi">💧 NDWI (Moisture)</button>
+                    <button class="layer-btn active" data-layer="satellite">🛰️ Satellite High-Res</button>
+                    <button class="layer-btn" data-layer="dark">🌑 Dark Canvas</button>
+                    <button class="layer-btn" data-layer="ndvi">🌿 NDVI Spectral Overlay</button>
+                    <button class="layer-btn" data-layer="ndwi">💧 NDWI Moisture Overlay</button>
                 </div>
-                <div class="srm-toggle">
-                    <label class="switch">
-                        <input type="checkbox" id="srm-toggle-checkbox" checked>
-                        <span class="slider round"></span>
-                    </label>
-                    <span>PyTorch 4x Super-Resolution (2.5m)</span>
+                <div class="toolbar-divider"></div>
+                <button id="toggle-split-btn" class="toolbar-action-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="12" y1="3" x2="12" y2="21"></line>
+                    </svg>
+                    Compare 10m vs 2.5m SRM
+                </button>
+            </div>
+
+            <!-- Live Tactical Map Telemetry Bar -->
+            <div class="map-telemetry-bar">
+                <div class="telemetry-group">
+                    <span class="telemetry-label">CURSOR LAT / LON:</span>
+                    <span id="telemetry-coords" class="telemetry-val">12.9716 N, 77.5946 E</span>
+                </div>
+                <div class="telemetry-group">
+                    <span class="telemetry-label">ZOOM:</span>
+                    <span id="telemetry-zoom" class="telemetry-val">Z13</span>
+                </div>
+                <div class="telemetry-group">
+                    <span class="telemetry-label">SATELLITE SENSOR:</span>
+                    <span class="telemetry-val highlight">Sentinel-2 L2A (10m-2.5m)</span>
+                </div>
+                <div class="telemetry-group">
+                    <span class="telemetry-label">STATUS:</span>
+                    <span class="telemetry-badge">● LIVE GIS PIPELINE</span>
                 </div>
             </div>
 
@@ -94,36 +176,70 @@
 
             <!-- Split Screen Comparison Overlay Slider -->
             <div id="comparison-container" class="comparison-container hidden">
-                <div id="before-image" class="img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=40" alt="10m Raw Satellite">
-                    <span class="label">Sentinel-2 Raw (10m Resolution)</span>
+                <div class="comparison-header">
+                    <span>PyTorch 4x Spatial Sub-Pixel Super-Resolution (Sentinel-2 10m → SatelliteSRMNet 2.5m)</span>
+                    <button id="close-comparison-btn" class="close-btn">&times;</button>
                 </div>
-                <div id="after-image" class="img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=95" alt="2.5m PyTorch SRM">
-                    <span class="label">PyTorch SRMNet Enhanced (2.5m Resolution)</span>
+                <div class="comparison-slider-wrapper live-map-slider">
+                    <div id="slider-curtain" class="slider-curtain" style="left: 50%;">
+                        <div class="curtain-line"></div>
+                        <div class="curtain-badge left-badge">RAW 10m SENTINEL-2</div>
+                        <div class="curtain-badge right-badge">2.5m PyTorch SRMNet</div>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" id="comparison-slider" class="slider-input">
                 </div>
-                <input type="range" min="0" max="100" value="50" id="comparison-slider" class="slider-input">
             </div>
 
             <!-- Metrics Summary Card Overlay -->
             <div id="metrics-card" class="metrics-card hidden">
-                <h4>📊 Spatial Intelligence Metrics</h4>
+                <div class="card-header">
+                    <h4>📊 Spatial Intelligence Metrics</h4>
+                    <span class="badge-tag">ROI Verified</span>
+                </div>
                 <div class="metrics-grid">
                     <div class="metric-item">
-                        <span class="m-label">Mean NDVI</span>
+                        <span class="m-label">Mean NDVI Index</span>
+                        <div class="m-bar-wrapper">
+                            <div id="ndvi-bar" class="m-bar ndvi" style="width: 70%;"></div>
+                        </div>
                         <span id="m-ndvi" class="m-value">+0.5842</span>
                     </div>
                     <div class="metric-item">
-                        <span class="m-label">Mean NDWI</span>
+                        <span class="m-label">Mean NDWI Index</span>
+                        <div class="m-bar-wrapper">
+                            <div id="ndwi-bar" class="m-bar ndwi" style="width: 45%;"></div>
+                        </div>
                         <span id="m-ndwi" class="m-value">+0.1420</span>
                     </div>
                     <div class="metric-item">
-                        <span class="m-label">Resolution</span>
-                        <span class="m-value highlight">2.5m (4x)</span>
+                        <span class="m-label">Spatial Accuracy</span>
+                        <div class="badge-res">2.5m (4x Sub-Pixel)</div>
                     </div>
                 </div>
-                <div id="summary-text" class="summary-text">
-                    Initializing spatial scan...
+                <div class="summary-box">
+                    <div class="summary-heading">Executive Agent Assessment</div>
+                    <div id="summary-text" class="summary-text">
+                        Awaiting spatial intelligence execution...
+                    </div>
+                </div>
+                <div class="card-footer" style="display: flex; gap: 10px; margin-top: 12px;">
+                    <button id="view-report-btn" class="btn btn-secondary" style="flex:1;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        View Full Report
+                    </button>
+                    <button id="export-pdf-btn" class="btn btn-primary" style="flex:1;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        PDF Brief
+                    </button>
                 </div>
             </div>
 
@@ -131,8 +247,86 @@
 
     </main>
 
-    <!-- Leaflet JS -->
+    <!-- In-App Intelligence Report Modal -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="classification-badge">UNCLASSIFIED // GEOAGENT INTELLIGENCE BRIEF</div>
+                    <h2 id="modal-roi-title">Target ROI Spatial Intelligence Brief</h2>
+                </div>
+                <button id="close-modal-btn" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="report-meta-grid">
+                    <div class="meta-card">
+                        <span class="meta-label">TARGET COORDINATES</span>
+                        <span id="modal-coords" class="meta-val">12.9716, 77.5946</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">SPATIAL RESOLUTION</span>
+                        <span class="meta-val highlight">2.5m PyTorch Super-Res</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">VEGETATION (NDVI)</span>
+                        <span id="modal-ndvi" class="meta-val">+0.5842</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">MOISTURE (NDWI)</span>
+                        <span id="modal-ndwi" class="meta-val">+0.1420</span>
+                    </div>
+                </div>
+
+                <div class="report-section margin-top-md">
+                    <h3>Executive Summary &amp; Spatial Findings</h3>
+                    <div id="modal-summary-body" class="report-text-block">
+                        Loading executive assessment...
+                    </div>
+                </div>
+
+                <div class="report-section margin-top-md">
+                    <h3>Discovered Spatial Locations</h3>
+                    <div id="modal-locations-list" class="modal-locations-container">
+                        No secondary pins recorded.
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="window.print();">🖨️ Print Brief</button>
+                <button id="modal-download-pdf" class="btn btn-primary">📥 Export Official PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Autopilot Demo Mode Overlay & Fake Cursor -->
+    <div id="demo-cursor" class="demo-fake-cursor hidden">
+        <div class="cursor-pointer-glow"></div>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z" fill="#A855F7" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="cursor-label">🎯 GEOAGENT AUTOPILOT</span>
+    </div>
+
+    <!-- Feature Spotlight Box Overlay -->
+    <div id="demo-spotlight-box" class="demo-spotlight-box hidden"></div>
+
+    <!-- Top Feature Banner Callout -->
+    <div id="demo-feature-banner" class="demo-feature-banner hidden">
+        <span id="banner-feature-tag" class="feature-tag">FEATURE 1/5</span>
+        <h3 id="banner-feature-title">Gemini 3.5 Intent Routing & Spatial Discovery</h3>
+    </div>
+
+    <!-- Floating Demo Trigger Button -->
+    <button id="autopilot-demo-btn" class="autopilot-floating-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        🎬 Run Autopilot Video Demo (MP3 Sync)
+    </button>
+
+    <!-- Leaflet JS & App Scripts -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/static/js/app.js"></script>
+    <script src="/static/js/demo_mode.js"></script>
 </body>
 </html>
