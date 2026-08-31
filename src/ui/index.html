@@ -18,15 +18,22 @@
     <!-- Header Navigation -->
     <header class="app-header">
         <div class="brand">
-            <div class="logo-icon">🛰️</div>
+            <div class="logo-icon">🛰️ <span class="radar-icon">●</span></div>
             <div class="brand-text">
                 <h1>GeoAgent AI</h1>
-                <span class="badge">Google Hackathon Entry</span>
+                <span class="badge">Tactical Defense GIS Workbench</span>
             </div>
         </div>
+
+        <div class="telemetry-hud">
+            <span id="telemetry-coords">LAT: 12.9716 N | LON: 77.5946 E</span>
+            <span id="telemetry-zoom">Z13</span>
+            <span class="sensor-badge">Sentinel-2 L2A 10m-2.5m</span>
+        </div>
+
         <div class="header-actions">
-            <span class="status-indicator online">● Google Cloud Run Active</span>
-            <button id="export-pdf-btn" class="btn btn-secondary">📄 Export PDF Brief</button>
+            <span class="status-indicator online">● LIVE GIS PIPELINE</span>
+            <button id="view-report-btn" class="btn btn-secondary">📋 View Executive Brief</button>
         </div>
     </header>
 
@@ -39,10 +46,15 @@
                 <h2>🧠 Agentic Command Portal</h2>
                 <p class="subtitle">Powered by Gemini 3.5 & Google Agent Framework</p>
 
-                <div class="form-group">
+
+                <div class="form-group mic-group">
                     <label for="prompt-input">Natural Language Spatial Goal</label>
-                    <textarea id="prompt-input" placeholder="e.g., Assess crop health and water availability in this farmland bounding box..."></textarea>
+                    <div class="input-with-mic">
+                        <textarea id="prompt-input" placeholder="Show top 5 mountain locations in Europe..."></textarea>
+                        <button id="mic-btn" class="mic-btn" title="Voice Input">🎤</button>
+                    </div>
                 </div>
+
 
                 <div class="form-row">
                     <div class="form-group">
@@ -74,20 +86,19 @@
         <section class="workbench">
             
             <!-- Map Controls / Layer Toggles -->
+
             <div class="map-toolbar">
                 <div class="layer-toggles">
-                    <button class="layer-btn active" data-layer="rgb">🌐 Standard RGB</button>
+                    <button class="layer-btn active" data-layer="satellite">🛰️ Satellite Base</button>
+                    <button class="layer-btn" data-layer="dark">🌑 Dark Canvas</button>
                     <button class="layer-btn" data-layer="ndvi">🌱 NDVI (Vegetation)</button>
                     <button class="layer-btn" data-layer="ndwi">💧 NDWI (Moisture)</button>
                 </div>
                 <div class="srm-toggle">
-                    <label class="switch">
-                        <input type="checkbox" id="srm-toggle-checkbox" checked>
-                        <span class="slider round"></span>
-                    </label>
-                    <span>PyTorch 4x Super-Resolution (2.5m)</span>
+                    <button id="toggle-split-btn" class="btn btn-srm">Toggle 4x PyTorch SRM (2.5m)</button>
                 </div>
             </div>
+
 
             <!-- Leaflet Map Container -->
             <div id="map"></div>
@@ -129,10 +140,58 @@
 
         </section>
 
+
+    <!-- Executive Intelligence Briefing Modal -->
+    <div id="briefing-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>📋 Executive Intelligence Brief</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="metrics-summary">
+                    <div class="metric">
+                        <span class="label">Mean NDVI</span>
+                        <div class="bar-container"><div id="modal-ndvi-bar" class="bar ndvi-bar" style="width: 0%"></div></div>
+                        <span id="modal-ndvi-val">0.0000</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Mean NDWI</span>
+                        <div class="bar-container"><div id="modal-ndwi-bar" class="bar ndwi-bar" style="width: 0%"></div></div>
+                        <span id="modal-ndwi-val">0.0000</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">ROI Classification</span>
+                        <span id="modal-roi-badge" class="badge">Analyzing...</span>
+                    </div>
+                </div>
+                <div class="location-cards-grid" id="location-cards">
+                    <!-- Location chips will be injected here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-export-pdf-btn" class="btn btn-primary w-100">📄 Download Compiled Defense Brief (PDF)</button>
+            </div>
+        </div>
+    </div>
+
     </main>
+
+    <!-- Demo Mode Autopilot -->
+    <button id="run-demo-btn" class="demo-pill-btn">🎬 Run Autopilot Demo</button>
+
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/static/js/app.js"></script>
+
+    <!-- Fake Cursor for Demo Mode -->
+    <div id="fake-cursor" class="fake-cursor hidden">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 3.21V20.8C5.5 21.45 6.27 21.8 6.76 21.36L11.44 17.15H17.5C18.05 17.15 18.5 16.7 18.5 16.15V15.79C18.5 15.42 18.29 15.09 17.96 14.94L6.96 10.05C6.18 9.7 5.5 10.28 5.5 11.14V3.21Z" fill="white" stroke="black" stroke-width="1.5"/>
+        </svg>
+    </div>
+
+    <script src="/static/js/demo_mode.js"></script>
 </body>
 </html>
