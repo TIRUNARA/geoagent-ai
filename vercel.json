@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "src/api/server.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "src/ui/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/src/ui/$1"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "src/api/server.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "src/api/server.py"
+    }
+  ]
+}
